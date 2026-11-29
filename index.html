@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proyecto Final — Electiva I PR26-3</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-base: #070b14;
+      --bg-elevated: #0d1424;
+      --bg-card: rgba(16, 25, 45, 0.9);
+      --border-soft: rgba(148, 163, 184, 0.15);
+      --border-glow: rgba(56, 189, 248, 0.52);
+      --text-primary: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .hero-section {
+      position: relative;
+      padding: 3.4rem 0 2.5rem;
+      background:
+        radial-gradient(ellipse 60% 50% at 18% 15%, rgba(99, 102, 241, 0.25), transparent 70%),
+        radial-gradient(ellipse 55% 45% at 82% 20%, rgba(34, 211, 238, 0.2), transparent 70%),
+        linear-gradient(180deg, #0d1526 0%, var(--bg-base) 100%);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .hero-section::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.55), rgba(129, 140, 248, 0.55), transparent);
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.38rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #bae6fd;
+      background: rgba(14, 165, 233, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .title-gradient {
+      background: linear-gradient(95deg, #ffffff 0%, #e0e7ff 48%, #7dd3fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .control-panel {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 1rem 1.2rem;
+    }
+
+    .dark-input,
+    .dark-select {
+      background-color: rgba(7, 11, 20, 0.8);
+      border: 1px solid var(--border-soft);
+      color: var(--text-primary);
+      border-radius: 10px;
+    }
+
+    .dark-input::placeholder {
+      color: #64748b;
+    }
+
+    .dark-input:focus,
+    .dark-select:focus {
+      background-color: rgba(7, 11, 20, 0.95);
+      border-color: var(--border-glow);
+      color: var(--text-primary);
+      box-shadow: 0 0 0 0.2rem rgba(56, 189, 248, 0.15);
+    }
+
+    .filter-chip {
+      border: 1px solid var(--border-soft);
+      background: rgba(15, 23, 42, 0.7);
+      color: #cbd5e1;
+      border-radius: 999px;
+      padding: 0.32rem 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .filter-chip:hover,
+    .filter-chip.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: rgba(56, 189, 248, 0.55);
+      color: #e0f2fe;
+    }
+
+    .card {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: var(--border-glow);
+      box-shadow: 0 24px 46px rgba(0, 0, 0, 0.65), 0 0 28px rgba(56, 189, 248, 0.16) !important;
+    }
+
+    .media-box {
+      position: relative;
+      overflow: hidden;
+      background-color: #050811;
+    }
+
+    .media-box::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7, 11, 20, 0.08) 25%, rgba(7, 11, 20, 0.78) 100%);
+      pointer-events: none;
+    }
+
+    .card-img-top {
+      height: 215px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .card:hover .card-img-top {
+      transform: scale(1.07);
+    }
+
+    .index-chip {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 2;
+      padding: 0.24rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #7dd3fc;
+      background: rgba(7, 11, 20, 0.84);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      backdrop-filter: blur(6px);
+    }
+
+    .fav-btn {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      z-index: 2;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(7, 11, 20, 0.82);
+      color: #94a3b8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: all 0.2s ease;
+    }
+
+    .fav-btn:hover,
+    .fav-btn.is-fav {
+      color: #facc15;
+      border-color: rgba(250, 204, 21, 0.55);
+      transform: scale(1.08);
+    }
+
+    .cat-tag {
+      position: absolute;
+      bottom: 10px;
+      left: 12px;
+      z-index: 2;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      background: rgba(99, 102, 241, 0.28);
+      border: 1px solid rgba(165, 180, 252, 0.35);
+      color: #e0e7ff;
+    }
+
+    .card-body {
+      padding: 1.35rem;
+    }
+
+    .card-title {
+      color: #ffffff;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    .card-text {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      line-height: 1.6;
+    }
+
+    .btn-detalle {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.09);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 8px;
+      padding: 0.35rem 0.75rem;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-detalle:hover {
+      background: rgba(56, 189, 248, 0.22);
+      color: #e0f2fe;
+    }
+
+    .modal-content.dark-modal {
+      background-color: #0e1628;
+      color: var(--text-primary);
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      border-radius: 18px;
+    }
+
+    pre.json-box {
+      background-color: #060a12;
+      color: #7dd3fc;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 1rem;
+      max-height: 360px;
+      overflow: auto;
+      font-size: 0.84rem;
+    }
+
+    footer {
+      background: var(--bg-elevated);
+      border-top: 1px solid var(--border-soft);
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <header class="hero-section mb-4">
+    <div class="container text-center">
+      <div class="tag-pill mb-3">
+        <span>Electiva I PR26-3</span>
+        <span>•</span>
+        <span>Corte III</span>
+      </div>
+      <h1 class="display-5 fw-bold title-gradient mb-2">
+        Arquitectura y Desarrollo Web Moderno
+      </h1>
+      <p class="text-secondary mx-auto mb-3" style="max-width: 660px;">
+        Registros en formato JSON recorridos con <code class="text-info">.map()</code>
+        e inyectados en el DOM sobre componentes <code class="text-info">.card</code> de Bootstrap 5.
+      </p>
+      <div class="d-flex justify-content-center gap-2 flex-wrap">
+        <button type="button" class="btn btn-sm btn-info fw-semibold rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#modalAgregar">
+          + Agregar registro
+        </button>
+        <button id="btn-ver-json" type="button" class="btn btn-sm btn-outline-light rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#modalJSON">
+          Ver código JSON
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container flex-grow-1 pb-5">
+    <section class="control-panel mb-4">
+      <div class="row g-3 align-items-center mb-3">
+        <div class="col-12 col-md-5">
+          <input
+            id="buscador-registros"
+            type="search"
+            class="form-control dark-input"
+            placeholder="Buscar por título o descripción..."
+            aria-label="Buscar registros"
+          />
+        </div>
+        <div class="col-6 col-md-3">
+          <select id="select-orden" class="form-select dark-select" aria-label="Ordenar tarjetas">
+            <option value="original">Orden original</option>
+            <option value="az">Título (A - Z)</option>
+            <option value="za">Título (Z - A)</option>
+          </select>
+        </div>
+        <div class="col-6 col-md-4 d-flex justify-content-md-end align-items-center gap-2 flex-wrap">
+          <button id="btn-solo-fav" type="button" class="btn btn-sm btn-outline-warning rounded-pill px-3">
+            ★ Favoritos (<span id="conteo-fav">0</span>)
+          </button>
+          <button id="btn-columnas" type="button" class="btn btn-sm btn-outline-info rounded-pill px-3">
+            Vista expandida
+          </button>
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 pt-2 border-top border-secondary border-opacity-25">
+        <div id="filtros-categoria" class="d-flex gap-2 flex-wrap">
+          <button type="button" class="filter-chip active" data-cat="Todos">Todos</button>
+          <button type="button" class="filter-chip" data-cat="Frontend">Frontend</button>
+          <button type="button" class="filter-chip" data-cat="Lógica y DOM">Lógica y DOM</button>
+          <button type="button" class="filter-chip" data-cat="Herramientas">Herramientas</button>
+        </div>
+        <span id="resumen-tarjetas" class="small text-secondary">0 tarjetas</span>
+      </div>
+    </section>
+
+    <div id="contenedor-tarjetas" class="row g-4"></div>
+  </main>
+
+  <!-- Modal Detalle -->
+  <div class="modal fade" id="modalDetalle" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content dark-modal shadow-lg">
+        <div class="modal-header border-secondary border-opacity-25">
+          <div>
+            <span id="modal-categoria" class="badge bg-info text-dark mb-1"></span>
+            <h5 id="modal-titulo" class="modal-title fw-bold mb-0"></h5>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <img id="modal-imagen" src="" alt="" class="img-fluid rounded-3 mb-3 w-100" style="max-height: 240px; object-fit: cover;" />
+          <p id="modal-descripcion" class="text-secondary mb-0"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Agregar Registro -->
+  <div class="modal fade" id="modalAgregar" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content dark-modal shadow-lg">
+        <div class="modal-header border-secondary border-opacity-25">
+          <h5 class="modal-title fw-bold">Nuevo registro al arreglo JSON</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <form id="form-nuevo-registro">
+          <div class="modal-body">
+            <div class="mb-3">
+              <label class="form-label small text-secondary">Título</label>
+              <input id="nuevo-titulo" type="text" class="form-control dark-input" placeholder="Ej. APIs REST con Fetch" required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label small text-secondary">Categoría</label>
+              <select id="nueva-categoria" class="form-select dark-select">
+                <option value="Frontend">Frontend</option>
+                <option value="Lógica y DOM">Lógica y DOM</option>
+                <option value="Herramientas">Herramientas</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small text-secondary">Descripción</label>
+              <textarea id="nueva-descripcion" class="form-control dark-input" rows="3" placeholder="Explica brevemente el concepto..." required></textarea>
+            </div>
+            <div class="mb-0">
+              <label class="form-label small text-secondary">URL de imagen (opcional)</label>
+              <input id="nueva-imagen" type="url" class="form-control dark-input" placeholder="https://..." />
+            </div>
+          </div>
+          <div class="modal-footer border-secondary border-opacity-25">
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn btn-sm btn-info fw-semibold">Guardar y renderizar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Ver JSON -->
+  <div class="modal fade" id="modalJSON" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content dark-modal shadow-lg">
+        <div class="modal-header border-secondary border-opacity-25">
+          <h5 class="modal-title fw-bold">Estructura JSON actual en memoria</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <pre id="visor-json" class="json-box mb-0"></pre>
+        </div>
+        <div class="modal-footer border-secondary border-opacity-25">
+          <button id="btn-copiar-json" type="button" class="btn btn-sm btn-outline-info">Copiar JSON</button>
+          <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="py-3 text-center small">
+    <div class="container">
+      Análisis de Sistemas • Proyecto Final en GitHub &amp; DOM
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const proyectoJSON = {
+      "registros": [
+        {
+          "titulo": "HTML5 Semántico",
+          "categoria": "Frontend",
+          "descripcion": "Estructura la interfaz con etiquetas con propósito claro como header, main, article y footer para mejorar la accesibilidad y la organización del código.",
+          "imagen": "https://images.unsplash.com/photo-1542831371-29b0f74f9713?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "titulo": "CSS3 y Bootstrap 5",
+          "categoria": "Frontend",
+          "descripcion": "Combina estilos visuales personalizados con el sistema de grillas y utilidades de Bootstrap para lograr una presentación adaptable y limpia.",
+          "imagen": "https://images.unsplash.com/photo-1507721999472-8ed4421c4af2?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "titulo": "JavaScript y DOM (.map)",
+          "categoria": "Lógica y DOM",
+          "descripcion": "Transforma cada registro del arreglo JSON en una tarjeta HTML mediante .map() e inserta el resultado en el contenedor usando innerHTML.",
+          "imagen": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "titulo": "GitHub y Control de Código",
+          "categoria": "Herramientas",
+          "descripcion": "Centraliza el código fuente en un repositorio remoto con historial de versiones para facilitar la entrega y revisión del proyecto.",
+          "imagen": "https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?auto=format&fit=crop&w=900&q=80"
+        }
+      ]
+    };
+
+    const fallbackSVG =
+      "data:image/svg+xml;charset=utf-8," +
+      encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450"><rect width="800" height="450" fill="#0d1526"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#7dd3fc" font-family="Arial, sans-serif" font-size="26">Imagen del registro</text></svg>'
+      );
+
+    let vistaExpandida = false;
+    let textoFiltro = "";
+    let categoriaActiva = "Todos";
+    let ordenActual = "original";
+    let soloFavoritos = false;
+    let favoritos = new Set(JSON.parse(localStorage.getItem("fav_electiva1") || "[]"));
+
+    function guardarFavoritos() {
+      localStorage.setItem("fav_electiva1", JSON.stringify([...favoritos]));
+      document.getElementById("conteo-fav").textContent = favoritos.size;
+    }
+
+    function alternarFavorito(indiceOriginal) {
+      if (favoritos.has(indiceOriginal)) {
+        favoritos.delete(indiceOriginal);
+      } else {
+        favoritos.add(indiceOriginal);
+      }
+      guardarFavoritos();
+      pintarTarjetas();
+    }
+
+    function abrirDetalle(indice) {
+      const registro = proyectoJSON.registros[indice];
+      if (!registro) return;
+
+      document.getElementById("modal-categoria").textContent = registro.categoria || "General";
+      document.getElementById("modal-titulo").textContent = registro.titulo;
+      document.getElementById("modal-descripcion").textContent = registro.descripcion;
+
+      const imgModal = document.getElementById("modal-imagen");
+      imgModal.src = registro.imagen;
+      imgModal.alt = registro.titulo;
+      imgModal.onerror = function () {
+        this.onerror = null;
+        this.src = fallbackSVG;
+      };
+
+      const modal = new bootstrap.Modal(document.getElementById("modalDetalle"));
+      modal.show();
+    }
+
+    function pintarTarjetas() {
+      const contenedor = document.getElementById("contenedor-tarjetas");
+      const resumen = document.getElementById("resumen-tarjetas");
+      const claseColumna = vistaExpandida ? "col-12 col-md-6" : "col-12 col-md-6 col-lg-3";
+
+      let lista = proyectoJSON.registros
+        .map((item, indiceOriginal) => ({ item, indiceOriginal }))
+        .filter(({ item, indiceOriginal }) => {
+          const coincideCategoria =
+            categoriaActiva === "Todos" || item.categoria === categoriaActiva;
+          const coincideFavorito = !soloFavoritos || favoritos.has(indiceOriginal);
+          const consulta = textoFiltro.trim().toLowerCase();
+          const coincideTexto =
+            !consulta ||
+            item.titulo.toLowerCase().includes(consulta) ||
+            item.descripcion.toLowerCase().includes(consulta);
+
+          return coincideCategoria && coincideFavorito && coincideTexto;
+        });
+
+      if (ordenActual === "az") {
+        lista.sort((a, b) => a.item.titulo.localeCompare(b.item.titulo));
+      } else if (ordenActual === "za") {
+        lista.sort((a, b) => b.item.titulo.localeCompare(a.item.titulo));
+      }
+
+      const tarjetasHTML = lista.map(({ item, indiceOriginal }) => {
+        const numero = String(indiceOriginal + 1).padStart(2, "0");
+        const esFav = favoritos.has(indiceOriginal);
+
+        return `
+          <div class="${claseColumna}">
+            <div class="card h-100 shadow-sm">
+              <div class="media-box">
+                <img
+                  src="${item.imagen}"
+                  class="card-img-top"
+                  alt="${item.titulo}"
+                  onerror="this.onerror=null;this.src='${fallbackSVG}';"
+                />
+                <span class="index-chip">#${numero}</span>
+                <button
+                  type="button"
+                  class="fav-btn ${esFav ? "is-fav" : ""}"
+                  title="Marcar favorito"
+                  onclick="alternarFavorito(${indiceOriginal})"
+                >
+                  ${esFav ? "★" : "☆"}
+                </button>
+                <span class="cat-tag">${item.categoria || "General"}</span>
+              </div>
+              <div class="card-body d-flex flex-column">
+                <h5 class="card-title">${item.titulo}</h5>
+                <p class="card-text flex-grow-1 mb-3">${item.descripcion}</p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <button
+                    type="button"
+                    class="btn-detalle"
+                    onclick="abrirDetalle(${indiceOriginal})"
+                  >
+                    Ver detalle
+                  </button>
+                  <span class="small text-secondary">${esFav ? "Destacado" : ""}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      contenedor.innerHTML =
+        tarjetasHTML.join("") ||
+        `<div class="col-12 text-center py-5 text-secondary">
+          No hay tarjetas que coincidan con los filtros seleccionados.
+        </div>`;
+
+      resumen.textContent = `${lista.length} de ${proyectoJSON.registros.length} tarjetas mostradas`;
+      document.getElementById("visor-json").textContent = JSON.stringify(proyectoJSON, null, 2);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      guardarFavoritos();
+      pintarTarjetas();
+
+      document.getElementById("buscador-registros").addEventListener("input", (e) => {
+        textoFiltro = e.target.value;
+        pintarTarjetas();
+      });
+
+      document.getElementById("select-orden").addEventListener("change", (e) => {
+        ordenActual = e.target.value;
+        pintarTarjetas();
+      });
+
+      document.getElementById("btn-solo-fav").addEventListener("click", (e) => {
+        soloFavoritos = !soloFavoritos;
+        e.currentTarget.classList.toggle("active", soloFavoritos);
+        pintarTarjetas();
+      });
+
+      document.getElementById("btn-columnas").addEventListener("click", (e) => {
+        vistaExpandida = !vistaExpandida;
+        e.currentTarget.textContent = vistaExpandida ? "Vista 4 columnas" : "Vista expandida";
+        pintarTarjetas();
+      });
+
+      document.querySelectorAll("#filtros-categoria .filter-chip").forEach((boton) => {
+        boton.addEventListener("click", () => {
+          document.querySelectorAll("#filtros-categoria .filter-chip").forEach((b) => b.classList.remove("active"));
+          boton.classList.add("active");
+          categoriaActiva = boton.dataset.cat;
+          pintarTarjetas();
+        });
+      });
+
+      document.getElementById("form-nuevo-registro").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const titulo = document.getElementById("nuevo-titulo").value.trim();
+        const categoria = document.getElementById("nueva-categoria").value;
+        const descripcion = document.getElementById("nueva-descripcion").value.trim();
+        const imagen =
+          document.getElementById("nueva-imagen").value.trim() ||
+          "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=900&q=80";
+
+        proyectoJSON.registros.push({ titulo, categoria, descripcion, imagen });
+        e.target.reset();
+        bootstrap.Modal.getInstance(document.getElementById("modalAgregar")).hide();
+        pintarTarjetas();
+      });
+
+      document.getElementById("btn-copiar-json").addEventListener("click", async (e) => {
+        await navigator.clipboard.writeText(JSON.stringify(proyectoJSON, null, 2));
+        const btn = e.currentTarget;
+        btn.textContent = "¡Copiado!";
+        setTimeout(() => (btn.textContent = "Copiar JSON"), 1500);
+      });
+    });
+  </script>
+</body>
+</html>
